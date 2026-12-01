@@ -96,6 +96,10 @@ if (WIN32)
         comctl32 dwmapi psapi shlwapi uxtheme
     )
 
+    
+    # The manifest is already embedded by FlowScale.rc: don't let the linker add a second one.
+    target_link_options(FlowScale PRIVATE /MANIFEST:NO)
+
     find_package(nlohmann_json CONFIG REQUIRED)
     target_link_libraries(FlowScale PRIVATE nlohmann_json::nlohmann_json)
 
